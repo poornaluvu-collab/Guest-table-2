@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body {
+  background-color: #ece5da;
+  font-family: Arial, sans-serif;
+
+  /* Center everything */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  text-align: center;
+}
+
+input {
+  padding: 12px;
+  width: 300px;
+  font-size: 16px;
+}
+
+#suggestions {
+  border: 1px solid #ccc;
+  max-width: 300px;
+  margin: auto;
+  text-align: left;
+  background: white;
+}
+
+.suggestion {
+  padding: 8px;
+  cursor: pointer;
+}
+
+.suggestion:hover {
+  background-color: #f0f0f0;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>Find Your Table</h2>
+
+<input type="text" id="nameInput" placeholder="Start typing your name..." onkeyup="showSuggestions()">
+
+<div id="suggestions"></div>
+
+<div id="result"></div>
+<h2>Find Your Table</h2>
+
+<input type="text" id="nameInput" placeholder="Start typing your name..." onkeyup="showSuggestions()">
+
+<div id="suggestions"></div>
+
+<div id="result"></div>
+
+<script>
+// Replace with your full guest list
+const guests = {
+  "John Silva": 5,
+  "Anna Perera": 2,
+  "David Fernando": 8,
+  "Nimal Jayasinghe": 12,
+  "Kasun Perera": 4,
+  "Saman Kumara": 9
+};
+
+function showSuggestions() {
+  let input = document.getElementById("nameInput").value.toLowerCase();
+  let suggestionsDiv = document.getElementById("suggestions");
+
+  suggestionsDiv.innerHTML = "";
+
+  if (input.length === 0) return;
+
+  for (let name in guests) {
+    if (name.toLowerCase().includes(input)) {
+      let div = document.createElement("div");
+      div.classList.add("suggestion");
+      div.innerText = name;
+
+      div.onclick = function() {
+        document.getElementById("nameInput").value = name;
+        suggestionsDiv.innerHTML = "";
+        showResult(name);
+      };
+
+      suggestionsDiv.appendChild(div);
+    }
+  }
+}
+
+function showResult(name) {
+  let table = guests[name];
+  document.getElementById("result").innerHTML =
+    "Your table number is: <b>" + table + "</b>";
+}
+</script>
+
+</div>
+
+</body>
+</html>
